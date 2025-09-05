@@ -4,15 +4,15 @@ import numpy as np
 from sentence_transformers import SentenceTransformer, util
 import os
 
-# ===============================
+
 # Fix Streamlit Permission Issues
-# ===============================
+
 os.environ["STREAMLIT_HOME"] = "/tmp/.streamlit"
 os.makedirs(os.environ["STREAMLIT_HOME"], exist_ok=True)
 
-# ===============================
+
 # Load Models & Vectorizer
-# ===============================
+
 @st.cache_resource
 def load_models():
     model = joblib.load("resume_match_model.pkl")
@@ -22,9 +22,9 @@ def load_models():
 
 model, vectorizer, sbert_model = load_models()
 
-# ===============================
+
 # Calculate Match Score (SBERT + Classifier)
-# ===============================
+
 def calculate_match_score(resume_text, job_description):
     # SBERT embeddings similarity
     resume_emb = sbert_model.encode(resume_text, convert_to_tensor=True)
@@ -40,9 +40,9 @@ def calculate_match_score(resume_text, job_description):
     final_score = (0.7 * sbert_similarity) + (0.3 * model_proba)
     return final_score * 100  # Convert to percentage
 
-# ===============================
+
 # Streamlit UI
-# ===============================
+
 st.set_page_config(page_title="AI Resume-Job Matcher", layout="centered")
 st.title("📄 AI Resume-Job Matcher")
 st.write("Paste your **Resume Text** and **Job Description** below to check the match score.")
@@ -70,9 +70,8 @@ if st.button("🔍 Predict Match Score"):
     else:
         st.warning("⚠️ Please enter both Resume and Job Description!")
 
-# ===============================
 # Add Model Evaluation Dashboard
-# ===============================
+
 st.markdown("---")
 st.subheader("📊 Model Performance Dashboard")
 
@@ -86,3 +85,4 @@ with st.expander("Click to view evaluation metrics"):
     - ROC-AUC: **91.2%**
     """)
     st.caption("These results are based on your optimized hybrid SBERT + TF-IDF + XGBoost model.")
+
